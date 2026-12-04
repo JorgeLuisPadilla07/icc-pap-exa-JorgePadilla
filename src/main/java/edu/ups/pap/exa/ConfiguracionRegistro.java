@@ -3,15 +3,16 @@ package edu.ups.pap.exa;
 import java.util.Set;
 
 public final class ConfiguracionRegistro {
-    private ConfiguracionRegistro() {}
+    private static final ConfiguracionRegistro instancia = new ConfiguracionRegistro();
+    private final Set<String> dominios = Set.of("ups.edu.ec", "est.ups.edu.ec");
+
+    private ConfiguracionRegistro(){}
 
     public static ConfiguracionRegistro obtenerInstancia() {
-        // TODO
-        return null;
+        return instancia;
     }
 
-    public Set<String> dominiosPermitidos() {
-        // TODO
-        return Set.of();
+    public Set<String> dominiosPermitidos() {     
+        return dominios;
     }
 }
