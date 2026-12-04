@@ -17,7 +17,7 @@ public final class RegistroCorreo implements Registro {
      */
     @Override
     public boolean registrar(Solicitud solicitud) {
-        // TODO
+
         return false;
     }
 }
