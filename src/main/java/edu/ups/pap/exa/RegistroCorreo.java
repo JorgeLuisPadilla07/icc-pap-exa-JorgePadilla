@@ -11,7 +11,6 @@ public final class RegistroCorreo implements Registro {
     public RegistroCorreo(Registro siguiente) {
         this.siguiente = siguiente;
     }
-
     /**
      * (non-Javadoc)
      * Validar que la solicitud y el correo de esta no sean nulos
