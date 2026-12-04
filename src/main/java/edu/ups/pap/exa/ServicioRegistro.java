@@ -4,28 +4,28 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class ServicioRegistro implements Registro {
-    private final Registro registro;
-    private final List<OyenteRegistro> oyentes = new ArrayList<>();
+    private final Registro registros;
+    private final List<OyenteRegistro> llamados = new ArrayList<>();
 
     public ServicioRegistro(Registro registro) {
-        this.registro = registro;
+        this.registros = registro;
     }
 
     public void suscribir(OyenteRegistro oyente) {
-        if (!oyentes.contains(oyente)) {
-            oyentes.add(oyente);
+        if (!llamados.contains(oyente)) {
+            llamados.add(oyente);
         }
     }
 
     public void desuscribir(OyenteRegistro oyente) {
-        oyentes.remove(oyente);
+        llamados.remove(oyente);
     }
 
     @Override
     public boolean registrar(Solicitud solicitud) {
-        boolean resultado = registro.registrar(solicitud);
+        boolean resultado = registros.registrar(solicitud);
         if (resultado) {
-            for (OyenteRegistro oyente : List.copyOf(oyentes)) {
+            for (OyenteRegistro oyente : List.copyOf(llamados)) {
                 oyente.alAceptar(solicitud);
             }
         }
